@@ -2,7 +2,7 @@
 
 > 冲动消费前，问问超哥超一切 skill，你会发现一切都是买个 der。
 
-一个「超哥超车」风格的全品类理性消费决策 Skill：不是不让你买，是让你买得起再买、算得清再买。
+一个「超哥超车」风格的全品类理性消费决策 Skill。**它不绑定任何一家工具**：就是一份 `SKILL.md` + 一份语料，凡是能读 Markdown 技能文件 / 能把文件当系统提示词的 Agent 都能用——WorkBuddy、Claude Code、Codex，或者你自己的脚本。
 
 ## 它能干什么
 
@@ -16,29 +16,33 @@
 
 「超哥帮我看看」「买还是买个 der」「超哥式劝退」「帮我算算能不能买」「用超哥超车的风格」「这车能买吗」「这东西值不值得买」「理性消费评估」。
 
-## 安装
+## 安装在哪儿
 
-**方式一：克隆到技能目录**
-
-```bash
-git clone https://github.com/JohnnyZhap5/chaoge-chao-yiqie.git ~/.workbuddy/skills/chaoge-chao-yiqie
-```
-
-**方式二：装到当前项目**
+整个仓库就是技能包本身，克隆下来放到你的 Agent 读技能的那个目录里就行：
 
 ```bash
-git clone https://github.com/JohnnyZhap5/chaoge-chao-yiqie.git .workbuddy/skills/chaoge-chao-yiqie
+git clone https://github.com/JohnnyZhap5/chaoge-chao-yiqie.git
 ```
 
-装好后重启 WorkBuddy 即可在技能列表里看到「超哥超一切」。
+| 环境 | 放哪儿（示例） |
+| --- | --- |
+| 通用约定 | `~/.agents/skills/chaoge-chao-yiqie/`（不少 Agent 工具都认这个目录） |
+| WorkBuddy | `~/.workbuddy/skills/chaoge-chao-yiqie/` 或项目内 `.workbuddy/skills/` |
+| Claude Code | `~/.claude/skills/chaoge-chao-yiqie/` |
+| Codex / 其它 | 该工具自己的 skills 目录，或直接把 `SKILL.md` 设为自定义指令 |
+| 不想装目录 | 把 `SKILL.md` 正文贴进系统提示词 / 项目规则文件即可 |
+
+技能目录名和 `SKILL.md` 的 frontmatter `name` 保持一致最稳妥：克隆下来后把目录改名为 `chaoge-chaoche`（与 `name` 一致），或者把 `name` 改成你的目录名，都行。装好或重启后，能识别 skills 的客户端会按 `description` 里的触发词自动加载；各工具的目录名要求和加载时机略有差异，以各自文档为准。
 
 ## 目录结构
 
 ```
 .
 ├── SKILL.md              # 主体：决策链路、语言指纹、输出模板
-└── references/
-    └── corpus.md         # 原声语料与算账案例
+├── references/
+│   └── corpus.md         # 原声语料与算账案例
+├── README.md
+└── LICENSE
 ```
 
 ## 设计要点
